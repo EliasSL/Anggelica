@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Angélica Unhas & Beleza - Gestão Profissional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+        }
+
+        :root {
+            --bg-dark: #0a080c;
+            --card-dark: #110e15;
+            --neon-pink: #ff2d95;
+            --neon-green: #0affb3;
+            --neon-pink-glow: 0 0 12px #ff2d95, 0 0 5px #ff2d95;
+            --neon-green-glow: 0 0 12px #0affb3, 0 0 5px #0affb3;
+            --neon-purple: #c084fc;
+            --text-light: #fef3ff;
+            --text-muted: #c9b6d4;
+            --danger: #ff5370;
+            --success-dim: #0fdf8f;
+            --pending-dim: #ffb347;
+            --cancel-dim: #e43f5a;
+            --border-glow: 1px solid rgba(255, 45, 149, 0.3);
+        }
+
+        body {
+            background: var(--bg-dark);
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 45, 149, 0.05) 0%, rgba(10, 8, 12, 1) 90%);
+            color: var(--text-light);
+            padding-bottom: 70px;
+        }
+
+        /* Mobile-first container */
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1rem 1rem 5rem 1rem;
+        }
+
+        /* Header com neon rosa/verde */
+        .header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            padding: 1rem 0;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-green), #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 45, 149, 0.4);
+            letter-spacing: -0.5px;
+            font-weight: 700;
+        }
+        .header p {
+            font-size: 0.8rem;
+            color: var(--neon-green);
+            text-shadow: 0 0 3px #0affb3;
+            letter-spacing: 1px;
+        }
+
+        /* Abas estilo inferior com efeito neon */
+        .tabs {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(17, 14, 21, 0.95);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 12px;
+            border-top: 1px solid rgba(255, 45, 149, 0.5);
+            border-radius: 20px 20px 0 0;
+            z-index: 100;
+            box-shadow: 0 -8px 30px rgba(255, 45, 149, 0.2);
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: 0.25s;
+            padding: 6px 12px;
+            border-radius: 40px;
+        }
+        .tab-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            transition: 0.2s;
+        }
+        .tab-btn.active {
+            color: var(--neon-pink);
+            text-shadow: 0 0 6px #ff2d95;
+            background: rgba(255, 45, 149, 0.15);
+            box-shadow: 0 0 8px rgba(255, 45, 149, 0.3);
+        }
+        .tab-btn.active svg {
+            stroke: var(--neon-pink);
+            filter: drop-shadow(0 0 4px #ff2d95);
+        }
+        .tab-pane {
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+        .tab-pane.active-pane {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Cards com glow neon */
+        .card {
+            background: rgba(17, 14, 21, 0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 1.3rem;
+            margin-bottom: 1.3rem;
+            border: 1px solid rgba(255, 45, 149, 0.35);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6), 0 0 8px rgba(255, 45, 149, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 10px 28px rgba(255, 45, 149, 0.25), 0 0 12px rgba(10, 255, 179, 0.2);
+        }
+        .glass-input {
+            background: #1e1926;
+            border: 1.5px solid #332a40;
+            border-radius: 28px;
+            padding: 12px 18px;
+            color: #fff0f5;
+            width: 100%;
+            margin-bottom: 14px;
+            outline: none;
+            transition: all 0.25s;
+            font-weight: 500;
+        }
+        .glass-input:focus {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 12px var(--neon-green);
+            background: #221d2c;
+        }
+        button {
+            background: rgba(10, 255, 179, 0.12);
+            border: 1.5px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s;
+            backdrop-filter: blur(4px);
+        }
+        button:hover {
+            background: var(--neon-green);
+            color: #0a080c;
+            box-shadow: 0 0 16px var(--neon-green);
+            transform: scale(1.02);
+        }
+        .btn-secondary {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+            background: rgba(255, 45, 149, 0.1);
+        }
+        .btn-secondary:hover {
+            background: var(--neon-pink);
+            color: #0a080c;
+            box-shadow: 0 0 16px var(--neon-pink);
+        }
+        .btn-danger {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: rgba(255, 83, 112, 0.1);
+        }
+        .btn-danger:hover {
+            background: var(--danger);
+            color: white;
+            box-shadow: 0 0 12px var(--danger);
+        }
+        /* Status badges com neon */
+        .status {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .status-scheduled { background: #ffb34720; color: #ffcc66; border-left: 3px solid #ffb347; box-shadow: 0 0 4px #ffb34740; }
+        .status-completed { background: #0affb320; color: var(--neon-green); border-left: 3px solid var(--neon-green); box-shadow: 0 0 4px #0affb340; }
+        .status-canceled { background: #ff537020; color: var(--danger); border-left: 3px solid var(--danger); }
+        
+        .attend-card {
+            background: #130f1a;
+            border-radius: 28px;
+            padding: 16px;
+            margin-bottom: 14px;
+            transition: 0.2s;
+            border-left: 5px solid var(--neon-green);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        .highlight-upcoming {
+            border-left: 5px solid var(--neon-pink);
+            box-shadow: 0 0 16px rgba(255, 45, 149, 0.5), 0 4px 12px black;
+            background: linear-gradient(135deg, #1a1524, #130f1a);
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: #0c0910;
+            border-radius: 28px;
+            padding: 14px;
+            text-align: center;
+            border: 1px solid rgba(255, 45, 149, 0.3);
+            transition: 0.2s;
+        }
+        .stat-card:hover {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 12px rgba(10,255,179,0.3);
+        }
+        .chart-simple {
+            background: #0c0910;
+            border-radius: 32px;
+            padding: 18px;
+        }
+        .bar-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .bar {
+            height: 10px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-green));
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f1a2e;
+            border-left: 6px solid var(--neon-green);
+            color: #e2f0e6;
+            padding: 12px 28px;
+            border-radius: 60px;
+            z-index: 200;
+            font-weight: bold;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 28px rgba(10, 255, 179, 0.4);
+            font-size: 0.9rem;
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; top: 0; }
+            to { opacity: 1; top: 20px; }
+        }
+        .search-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .client-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 45, 149, 0.3);
+        }
+        .client-list-item:last-child {
+            border-bottom: none;
+        }
+        h3 {
+            background: linear-gradient(135deg, #ffb8dc, var(--neon-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+        @media (max-width: 480px) {
+            .app-container { padding: 0.8rem 0.8rem 5rem; }
+            .card { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="appContainer"></div>
+
+<script>
+    // ---------- DATA STORAGE ----------
+    let clients = [];          
+    let appointments = [];     
+
+    const STORAGE_KEYS = { clients: 'angelica_clients', appointments: 'angelica_appointments' };
+
+    function saveToLocal() {
+        localStorage.setItem(STORAGE_KEYS.clients, JSON.stringify(clients));
+        localStorage.setItem(STORAGE_KEYS.appointments, JSON.stringify(appointments));
+    }
+
+    function loadData() {
+        const storedClients = localStorage.getItem(STORAGE_KEYS.clients);
+        const storedApps = localStorage.getItem(STORAGE_KEYS.appointments);
+        if(storedClients) clients = JSON.parse(storedClients);
+        if(storedApps) appointments = JSON.parse(storedApps);
+        if(!clients.length) clients = [];
+        if(!appointments.length) appointments = [];
+    }
+
+    function showNotification(msg, type = 'success') {
+        const notif = document.createElement('div');
+        notif.className = 'notification';
+        notif.innerText = msg;
+        if(type === 'error') notif.style.borderLeftColor = '#ff5370';
+        document.body.appendChild(notif);
+        setTimeout(() => { notif.style.opacity = '0'; setTimeout(() => notif.remove(), 500); }, 2400);
+    }
+
+    function genId() { return Date.now() + '-' + Math.random().toString(36).substr(2, 8); }
+
+    function isUpcoming(appointment) {
+        if(appointment.status !== 'scheduled') return false;
+        const now = new Date();
+        const [year, month, day] = appointment.date.split('-');
+        const [hour, minute] = appointment.time.split(':');
+        const appDate = new Date(year, month-1, day, hour, minute);
+        const diffMinutes = (appDate - now) / 60000;
+        return diffMinutes > 0 && diffMinutes <= 60;
+    }
+
+    function getDailyStats(dateStr) {
+        const dayAppointments = appointments.filter(a => a.date === dateStr);
+        const completed = dayAppointments.filter(a => a.status === 'completed');
+        const totalValue = completed.reduce((sum, a) => sum + (a.price || 0), 0);
+        const pending = dayAppointments.filter(a => a.status === 'scheduled');
+        return { totalClients: dayAppointments.length, atendidos: completed.length, pendentes: pending.length, totalFaturado: totalValue };
+    }
+
+    function getMonthlyStats(monthStr) {
+        const monthlyApps = appointments.filter(a => a.date.startsWith(monthStr));
+        const completedMonthly = monthlyApps.filter(a => a.status === 'completed');
+        const totalFaturado = completedMonthly.reduce((sum, a) => sum + (a.price || 0), 0);
+        return { totalAtendimentos: monthlyApps.length, totalFaturado, completedCount: completedMonthly.length };
+    }
+
+    function getClientName(clientId) {
+        const c = clients.find(cl => cl.id === clientId);
+        return c ? c.name : "Cliente removido";
+    }
+
+    let currentTab = 'clientes';
+
+    function renderApp() {
+        const container = document.getElementById('appContainer');
+        if(!container) return;
+        container.innerHTML = `
+            <div class="header">
+                <h1>💖 Angélica Unhas & Beleza 💚</h1>
+                <p>✦ Gestão Neon • Profissional ✦</p>
+            </div>
+            <div id="clientesPane" class="tab-pane ${currentTab === 'clientes' ? 'active-pane' : ''}">
+                ${renderClientesTab()}
+            </div>
+            <div id="agendamentoPane" class="tab-pane ${currentTab === 'agendamento' ? 'active-pane' : ''}">
+                ${renderAgendamentoTab()}
+            </div>
+            <div id="atendimentosPane" class="tab-pane ${currentTab === 'atendimentos' ? 'active-pane' : ''}">
+                ${renderAtendimentosTab()}
+            </div>
+            <div id="dashboardPane" class="tab-pane ${currentTab === 'dashboard' ? 'active-pane' : ''}">
+                ${renderDashboardTab()}
+            </div>
+            <div class="tabs">
+                <button class="tab-btn ${currentTab === 'clientes' ? 'active' : ''}" data-tab="clientes"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Clientes</span></button>
+                <button class="tab-btn ${currentTab === 'agendamento' ? 'active' : ''}" data-tab="agendamento"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V9h14v10zM7 11h5v5H7z"/></svg><span>Agendar</span></button>
+                <button class="tab-btn ${currentTab === 'atendimentos' ? 'active' : ''}" data-tab="atendimentos"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><span>Atendimentos</span></button>
+                <button class="tab-btn ${currentTab === 'dashboard' ? 'active' : ''}" data-tab="dashboard"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg><span>Dashboard</span></button>
+            </div>
+        `;
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const tab = btn.getAttribute('data-tab');
+                if(tab) { currentTab = tab; renderApp(); }
+            });
+        });
+        attachDynamicEvents();
+    }
+
+    function attachDynamicEvents() {
+        if(currentTab === 'clientes') attachClientEvents();
+        if(currentTab === 'agendamento') attachAgendamentoEvents();
+        if(currentTab === 'atendimentos') attachAtendimentoEvents();
+        if(currentTab === 'dashboard') attachDashboardEvents();
+    }
+
+    // ----- CLIENTES -----
+    function renderClientesTab() {
+        return `
+            <div class="card">
+                <h3>✧ Nova Cliente ✧</h3>
+                <input type="text" id="clientName" class="glass-input" placeholder="Nome completo *" autocomplete="off">
+                <input type="tel" id="clientPhone" class="glass-input" placeholder="Telefone / WhatsApp">
+                <textarea id="clientObs" class="glass-input" rows="2" placeholder="Observações (ex: esmalte preferido, alergias)"></textarea>
+                <button id="saveClientBtn">💾 Salvar Cliente</button>
+            </div>
+            <div class="card">
+                <h3>💕 Minhas Clientes</h3>
+                <div id="clientsList">${renderClientsList()}</div>
+            </div>
+        `;
+    }
+
+    function renderClientsList() {
+        if(!clients.length) return '<div class="text-muted" style="color:var(--text-muted); text-align:center;">💅 Nenhuma cliente cadastrada ainda.</div>';
+        return clients.map(client => `
+            <div class="client-list-item" data-id="${client.id}">
+                <div><strong>🌸 ${escapeHtml(client.name)}</strong><br><small>📞 ${client.phone || '—'}</small><br><small>✏️ ${client.notes || ''}</small></div>
+                <div>
+                    <button class="edit-client-btn" data-id="${client.id}" style="margin-right:8px;">✏️ Editar</button>
+                    <button class="delete-client-btn" data-id="${client.id}" class="btn-danger">🗑️</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function attachClientEvents() {
+        document.getElementById('saveClientBtn')?.addEventListener('click', () => {
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const notes = document.getElementById('clientObs').value.trim();
+            if(!name) { showNotification('Nome da cliente é obrigatório!', 'error'); return; }
+            const newClient = { id: genId(), name, phone, notes };
+            clients.push(newClient);
+            saveToLocal();
+            showNotification('✨ Cliente salva com sucesso!');
+            renderApp(); currentTab = 'clientes'; renderApp();
+        });
+        document.querySelectorAll('.edit-client-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                const client = clients.find(c => c.id === id);
+                if(client) {
+                    const newName = prompt('Editar nome da cliente:', client.name);
+                    if(newName && newName.trim()) client.name = newName.trim();
+                    const newPhone = prompt('Telefone:', client.phone);
+                    if(newPhone !== null) client.phone = newPhone;
+                    const newNotes = prompt('Observações:', client.notes);
+                    if(newNotes !== null) client.notes = newNotes;
+                    saveToLocal();
+                    showNotification('📝 Cliente atualizada');
+                    renderApp(); currentTab = 'clientes'; renderApp();
+                }
+            });
+        });
+        document.querySelectorAll('.delete-client-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                if(confirm('⚠️ Excluir cliente permanentemente? Todos os agendamentos dela serão removidos.')) {
+                    clients = clients.filter(c => c.id !== id);
+                    appointments = appointments.filter(a => a.clientId !== id);
+                    saveToLocal();
+                    showNotification('❌ Cliente removida');
+                    renderApp(); currentTab = 'clientes'; renderApp();
+                }
+            });
+        });
+    }
+
+    // ----- AGENDAMENTO -----
+    function renderAgendamentoTab() {
+        const today = new Date().toISOString().slice(0,10);
+        const timeNow = new Date().toTimeString().slice(0,5);
+        return `
+            <div class="card">
+                <h3>📅 Novo Agendamento</h3>
+                <select id="agendClientId" class="glass-input">
+                    <option value="">🔍 Selecione uma cliente</option>
+                    ${clients.map(c => `<option value="${c.id}">💖 ${escapeHtml(c.name)}</option>`).join('')}
+                </select>
+                <input type="date" id="agendDate" class="glass-input" value="${today}">
+                <input type="time" id="agendTime" class="glass-input" value="${timeNow}">
+                <select id="agendService" class="glass-input">
+                    <option value="Manicure (Mãos)">💅 Manicure (Mãos)</option>
+                    <option value="Pedicure (Pés)">🦶 Pedicure (Pés)</option>
+                    <option value="Alongamento">✨ Alongamento de Unhas</option>
+                    <option value="Esmaltação em Gel">🌟 Esmaltação em Gel</option>
+                    <option value="Design de Unhas">🎨 Design / Francesinha</option>
+                </select>
+                <input type="number" id="agendPrice" class="glass-input" placeholder="Valor R$" step="0.01">
+                <button id="salvarAgendamentoBtn">💅 Agendar Agora</button>
+            </div>
+        `;
+    }
+
+    function attachAgendamentoEvents() {
+        document.getElementById('salvarAgendamentoBtn')?.addEventListener('click', () => {
+            const clientId = document.getElementById('agendClientId').value;
+            const date = document.getElementById('agendDate').value;
+            const time = document.getElementById('agendTime').value;
+            const serviceType = document.getElementById('agendService').value;
+            let price = parseFloat(document.getElementById('agendPrice').value);
+            if(isNaN(price)) price = 0;
+            if(!clientId) { showNotification('Selecione uma cliente', 'error'); return; }
+            if(!date || !time) { showNotification('Data e hora são obrigatórios', 'error'); return; }
+            const newApp = { id: genId(), clientId, date, time, serviceType, price, status: 'scheduled' };
+            appointments.push(newApp);
+            saveToLocal();
+            showNotification('💚 Agendamento salvo com sucesso!');
+            currentTab = 'atendimentos';
+            renderApp();
+        });
+    }
+
+    // ----- ATENDIMENTOS -----
+    function renderAtendimentosTab() {
+        let filterDate = localStorage.getItem('filterDateAtend') || new Date().toISOString().slice(0,10);
+        let searchTerm = localStorage.getItem('searchClienteAtend') || '';
+        let filtered = appointments.filter(a => a.date === filterDate);
+        if(searchTerm.trim() !== '') {
+            filtered = filtered.filter(a => getClientName(a.clientId).toLowerCase().includes(searchTerm.toLowerCase()));
+        }
+        const sorted = [...filtered].sort((a,b) => (b.date + b.time).localeCompare(a.date + a.time));
+        return `
+            <div class="card">
+                <div class="search-filter">
+                    <input type="date" id="filterDateInput" class="glass-input" value="${filterDate}" style="flex:2">
+                    <input type="text" id="searchClientInput" class="glass-input" placeholder="🔎 Buscar cliente..." value="${escapeHtml(searchTerm)}" style="flex:3">
+                    <button id="applyFilterBtn">✨ Filtrar</button>
+                </div>
+                <div><strong>💎 Agenda do dia ${filterDate}</strong></div>
+                <div id="cardsAtendimentosList">
+                    ${sorted.length === 0 ? '<div class="text-muted" style="padding:20px;text-align:center">💔 Nenhum atendimento nessa data.</div>' : sorted.map(app => renderAtendimentoCard(app, filterDate)).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderAtendimentoCard(app, currentDateFilter) {
+        const clientNome = getClientName(app.clientId);
+        const upcomingClass = isUpcoming(app) ? 'highlight-upcoming' : '';
+        let statusText = '', statusClass = '';
+        if(app.status === 'scheduled') { statusText = '💛 Agendado'; statusClass = 'status-scheduled';}
+        else if(app.status === 'completed') { statusText = '💚 Concluído'; statusClass = 'status-completed';}
+        else { statusText = '❤️ Cancelado'; statusClass = 'status-canceled';}
+        return `
+            <div class="attend-card ${upcomingClass}" data-id="${app.id}">
+                <div class="flex-between"><strong>🌸 ${escapeHtml(clientNome)}</strong> <span class="status ${statusClass}">${statusText}</span></div>
+                <div>🕒 ${app.time} • ${app.serviceType}</div>
+                <div>💰 R$ ${app.price.toFixed(2)}</div>
+                <div class="flex-between" style="margin-top:12px;">
+                    <div>
+                        ${app.status === 'scheduled' ? `<button class="complete-app-btn" data-id="${app.id}">✅ Concluir</button>` : ''}
+                        <button class="edit-appointment-btn" data-id="${app.id}" style="margin-left:6px;">✏️ Editar</button>
+                        <button class="delete-appointment-btn" data-id="${app.id}" style="margin-left:6px;">🗑️ Excluir</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function attachAtendimentoEvents() {
+        document.getElementById('applyFilterBtn')?.addEventListener('click', () => {
+            const dateVal = document.getElementById('filterDateInput').value;
+            const searchVal = document.getElementById('searchClientInput').value;
+            localStorage.setItem('filterDateAtend', dateVal);
+            localStorage.setItem('searchClienteAtend', searchVal);
+            renderApp(); currentTab = 'atendimentos'; renderApp();
+        });
+        document.querySelectorAll('.complete-app-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                const app = appointments.find(a => a.id === id);
+                if(app && app.status === 'scheduled') { app.status = 'completed'; saveToLocal(); showNotification('✅ Atendimento concluído! 💵'); renderApp(); currentTab = 'atendimentos'; renderApp();}
+            });
+        });
+        document.querySelectorAll('.edit-appointment-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                const app = appointments.find(a => a.id === id);
+                if(app) {
+                    let newStatus = prompt('Status (scheduled/completed/canceled):', app.status);
+                    if(newStatus && ['scheduled','completed','canceled'].includes(newStatus)) app.status = newStatus;
+                    let newPrice = prompt('Novo valor (R$):', app.price);
+                    if(newPrice !== null && !isNaN(parseFloat(newPrice))) app.price = parseFloat(newPrice);
+                    let newTime = prompt('Novo horário (HH:MM):', app.time);
+                    if(newTime && newTime.match(/^\d{2}:\d{2}$/)) app.time = newTime;
+                    saveToLocal(); showNotification('✏️ Agendamento editado'); renderApp(); currentTab = 'atendimentos'; renderApp();
+                }
+            });
+        });
+        document.querySelectorAll('.delete-appointment-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if(confirm('Cancelar/Remover este atendimento?')) {
+                    const id = btn.getAttribute('data-id');
+                    appointments = appointments.filter(a => a.id !== id);
+                    saveToLocal(); showNotification('🗑️ Atendimento excluído'); renderApp(); currentTab = 'atendimentos'; renderApp();
+                }
+            });
+        });
+    }
+
+    // ----- DASHBOARD (diário + mensal + gráfico)
+    function renderDashboardTab() {
+        const today = new Date().toISOString().slice(0,10);
+        const daily = getDailyStats(today);
+        const nowMonth = new Date().toISOString().slice(0,7);
+        const monthly = getMonthlyStats(nowMonth);
+        const last7Days = [];
+        for(let i=6;i>=0;i--) { let d = new Date(); d.setDate(d.getDate()-i); last7Days.push(d.toISOString().slice(0,10));}
+        const chartData = last7Days.map(d => ({date:d, count: appointments.filter(a=>a.date===d && a.status==='completed').length}));
+        return `
+            <div class="card">
+                <h3>📊 Dashboard Hoje • ${today}</h3>
+                <div class="grid-dashboard">
+                    <div class="stat-card">👩‍🦰 Clientes dia:<br><strong>${daily.totalClients}</strong></div>
+                    <div class="stat-card">✅ Atendidas:<br><strong>${daily.atendidos}</strong></div>
+                    <div class="stat-card">⏳ Pendentes:<br><strong>${daily.pendentes}</strong></div>
+                    <div class="stat-card">💰 Faturamento:<br><strong>R$ ${daily.totalFaturado.toFixed(2)}</strong></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>📆 Mensal • ${nowMonth}</h3>
+                <div><strong>💅 Total atendimentos:</strong> ${monthly.totalAtendimentos}</div>
+                <div><strong>💎 Total faturado:</strong> <span style="color:var(--neon-green);">R$ ${monthly.totalFaturado.toFixed(2)}</span></div>
+                <div style="margin-top:16px;"><strong>📈 Realizações (últimos 7 dias):</strong></div>
+                <div class="chart-simple">
+                    ${chartData.map(item => `<div class="bar-container"><span style="width:70px;">${item.date.slice(5)}</span><div class="bar" style="width: ${Math.min(120, item.count * 14)}px; background: linear-gradient(90deg, #ff2d95, #0affb3);"></div><span>${item.count}</span></div>`).join('')}
+                </div>
+            </div>
+        `;
+    }
+    function attachDashboardEvents() {}
+
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    loadData();
+    renderApp();
+    setInterval(() => { if(currentTab === 'atendimentos') { renderApp(); currentTab = 'atendimentos'; renderApp(); }}, 58000);
+</script>
+</body>
+</html>
